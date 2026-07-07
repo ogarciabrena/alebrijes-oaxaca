@@ -1,0 +1,395 @@
+/* ============================================
+   Alebrijes de Oaxaca — sistema de diseño
+   Paleta inspirada en madera de copal + pintura vibrante
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --copal-black: #191210;
+  --copal-surface: #241a14;
+  --copal-surface-2: #2f2219;
+  --cream: #f5ebd8;
+  --cream-dim: #cbbfa8;
+  --turquesa: #14a0a0;
+  --fucsia: #e0407a;
+  --azafran: #e8a93d;
+  --cobalto: #3d5da6;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 14px;
+  --wrap: 1120px;
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: var(--copal-black);
+  color: var(--cream);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation: none !important; transition: none !important; }
+}
+
+a{ color: inherit; }
+
+.wrap{
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section{ padding: 96px 0; }
+
+h1,h2,h3{
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.4em;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azafran);
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+p{ color: var(--cream-dim); max-width: 60ch; }
+
+/* ---------- Nav ---------- */
+.nav{
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(25,18,16,0.82);
+  border-bottom: 1px solid rgba(245,235,216,0.08);
+}
+.nav .wrap{
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 16px; padding-bottom: 16px;
+}
+.nav-brand{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-brand span{ color: var(--fucsia); }
+.nav-links{ display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav-links a{
+  text-decoration: none;
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a:focus-visible{ color: var(--turquesa); }
+
+/* ---------- Hero ---------- */
+.hero{
+  padding-top: 88px;
+  padding-bottom: 64px;
+  position: relative;
+  overflow: hidden;
+}
+.hero .wrap{
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero h1{
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.05;
+  color: var(--cream);
+}
+.hero h1 em{
+  font-style: italic;
+  color: var(--turquesa);
+}
+.hero-lede{ font-size: 1.08rem; margin-bottom: 28px; }
+.hero-fact{
+  border-left: 3px solid var(--fucsia);
+  padding-left: 16px;
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+  max-width: 44ch;
+}
+.hero-fact strong{ color: var(--cream); }
+
+.creature-stage{
+  aspect-ratio: 1/1;
+  display: flex; align-items: center; justify-content: center;
+}
+#creature-svg{ width: 100%; height: auto; max-width: 420px; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary{
+  background: var(--fucsia);
+  color: var(--cream);
+}
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 24px rgba(224,64,122,0.35); }
+.btn-ghost{
+  background: transparent;
+  border: 1px solid rgba(245,235,216,0.25);
+  color: var(--cream);
+}
+.btn-ghost:hover{ border-color: var(--turquesa); color: var(--turquesa); }
+
+/* ---------- Section headers ---------- */
+.section-head{ max-width: 62ch; margin-bottom: 56px; }
+.section-head h2{ font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+
+/* ---------- Historia timeline ---------- */
+.timeline{
+  position: relative;
+  border-left: 2px solid rgba(245,235,216,0.14);
+  margin-left: 12px;
+  padding-left: 36px;
+}
+.tl-item{ position: relative; padding-bottom: 44px; }
+.tl-item:last-child{ padding-bottom: 0; }
+.tl-item::before{
+  content: attr(data-year);
+  position: absolute;
+  left: -36px;
+  transform: translateX(-100%);
+  top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--azafran);
+  white-space: nowrap;
+  width: 90px;
+  text-align: right;
+}
+.tl-item::after{
+  content: '';
+  position: absolute;
+  left: -41px; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--turquesa);
+  box-shadow: 0 0 0 4px var(--copal-black);
+}
+.tl-item h3{ font-size: 1.2rem; margin-bottom: 6px; color: var(--cream); }
+.tl-item p{ margin: 0; }
+
+/* ---------- Comparativa (el malentendido) ---------- */
+.compare{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.compare-card{
+  background: var(--copal-surface);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  border-top: 3px solid var(--fucsia);
+}
+.compare-card.ok{ border-top-color: var(--turquesa); }
+.compare-card h3{
+  font-size: 1.05rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--cream);
+  display: flex; align-items: center; gap: 10px;
+}
+.tag{
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(224,64,122,0.16);
+  color: var(--fucsia);
+}
+.compare-card.ok .tag{ background: rgba(20,160,160,0.16); color: var(--turquesa); }
+.compare-card p{ font-size: 0.94rem; margin-top: 10px; }
+
+/* ---------- Proceso ---------- */
+.process-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.process-step{
+  background: var(--copal-surface);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+  position: relative;
+}
+.process-step .num{
+  font-family: var(--font-mono);
+  color: var(--azafran);
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 14px;
+}
+.process-step h3{ font-size: 1.05rem; margin-bottom: 8px; color: var(--cream); }
+.process-step p{ font-size: 0.9rem; margin: 0; }
+
+/* ---------- Patrones (elemento firma) ---------- */
+.patterns{
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+}
+.pattern-list{ display: flex; flex-direction: column; gap: 4px; }
+.pattern-item{
+  padding: 16px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 1px solid transparent;
+}
+.pattern-item:hover, .pattern-item:focus-visible, .pattern-item.active{
+  background: var(--copal-surface);
+  border-color: rgba(245,235,216,0.1);
+}
+.pattern-item h3{
+  font-size: 1rem; font-family: var(--font-body); font-weight: 700;
+  margin: 0 0 4px; color: var(--cream);
+  display: flex; align-items: center; gap: 10px;
+}
+.pattern-item .swatch{ width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.pattern-item p{ font-size: 0.88rem; margin: 0; }
+.pattern-stage{
+  background: var(--copal-surface);
+  border-radius: var(--radius);
+  aspect-ratio: 1/1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px;
+}
+#pattern-svg{ width: 100%; max-width: 320px; height: auto; }
+
+/* ---------- Talleres ---------- */
+.demo-flag{
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--azafran);
+  border: 1px dashed rgba(232,169,61,0.5);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 22px;
+}
+.workshops{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.workshop-card{
+  background: var(--copal-surface);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.workshop-card .town{
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--turquesa);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.workshop-card h3{ font-size: 1.3rem; margin: 8px 0 10px; color: var(--cream); }
+.workshop-meta{
+  display: flex; gap: 18px; margin-top: 18px;
+  font-size: 0.85rem; color: var(--cream-dim);
+}
+.workshop-meta strong{ color: var(--cream); display: block; font-size: 1.1rem; }
+
+/* ---------- Certificado ---------- */
+.cert-wrap{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.cert-card{
+  background: linear-gradient(160deg, var(--copal-surface-2), var(--copal-surface));
+  border-radius: var(--radius);
+  padding: 32px;
+  border: 1px solid rgba(245,235,216,0.08);
+}
+.cert-row{
+  display: flex; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(245,235,216,0.08);
+  font-size: 0.9rem;
+}
+.cert-row:last-child{ border-bottom: none; }
+.cert-row span:first-child{ color: var(--cream-dim); }
+.cert-row span:last-child{ font-family: var(--font-mono); color: var(--cream); }
+.cert-code{
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--copal-black);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--turquesa);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.qr-box{
+  width: 100%;
+  aspect-ratio: 1/1;
+  max-width: 220px;
+  margin: 0 auto 20px;
+  border-radius: 10px;
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Footer ---------- */
+footer{
+  border-top: 1px solid rgba(245,235,216,0.08);
+  padding: 48px 0;
+}
+footer .wrap{
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+footer p{ font-size: 0.85rem; margin: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px){
+  .hero .wrap{ grid-template-columns: 1fr; }
+  .creature-stage{ order: -1; max-width: 280px; margin: 0 auto; }
+  .compare{ grid-template-columns: 1fr; }
+  .process-grid{ grid-template-columns: repeat(2, 1fr); }
+  .patterns{ grid-template-columns: 1fr; }
+  .workshops{ grid-template-columns: 1fr; }
+  .cert-wrap{ grid-template-columns: 1fr; }
+  .nav-links{ display: none; }
+  .timeline{ margin-left: 0; padding-left: 24px; }
+  .tl-item::before{ position: static; display: block; transform: none; text-align: left; width: auto; margin-bottom: 4px; }
+  .tl-item::after{ left: -30px; }
+}
